@@ -1,0 +1,11 @@
+run_id,name,memory,scheduler,guard,official_score,median_score,games_solved,solve_rate,level_comp_rate,action_eff,raw_file
+RUN-A,Anchor Baseline,off,baseline,off,2.4590196750733857,0.4189090909090909,0,0.0,13.804713804713806,0.3461531764911129,raw_results/RUN_A_baseline.jsonl
+RUN-B,Memory Main Effect,medium,baseline,off,14.828906908671545,6.635802469135803,1,1.3333333333333335,26.430976430976433,0.8750876814324394,raw_results/RUN_B_memory_main.jsonl
+RUN-C,D-Prime + Guard Anchor,off,d_prime,on,5.982845496083951,1.833767361111111,0,0.0,22.55892255892256,0.43689750033698527,raw_results/RUN_C_d_prime_guard.jsonl
+RUN-D,D-Star Main Effect,off,d_star,on,6.71040696379652,2.259763164525069,0,0.0,25.252525252525253,0.42618357735311024,raw_results/RUN_D_d_star_main.jsonl
+RUN-E,Memory x D-Prime Interaction,medium,d_prime,on,28.20929212475686,14.917695473251028,9,12.0,38.88888888888889,0.9381921049124581,raw_results/RUN_E_medium_d_prime.jsonl
+RUN-F,Candidate Interaction (Old D*),medium,d_star_old,on,30.100236684764706,17.436414001510954,10,13.333333333333334,41.41414141414141,0.9390167315793084,raw_results/RUN_F_medium_d_star.jsonl
+RUN-G,Full Memory Comparison,full,d_star_fixed,on,26.458337118526902,15.483724576433284,10,13.333333333333334,41.41414141414141,0.8282596679200478,raw_results/RUN_G_full_d_star.jsonl
+RUN-H,Fixed D* + Medium Memory (Validated),medium,d_star_fixed,on,32.74118500312113,25.050505050505052,11,14.666666666666666,43.77104377104377,0.9399616496363457,raw_results/RUN_H_final_candidate.jsonl
+RUN-I,Hardened D* + Symbolic Primitives (Memory Off),off,d_star_hardened,on,28.80981240981241,16.666666666666664,7,9.333333333333334,38.215488215488215,1.0,raw_results/RUN_I_hardened_symbolic.jsonl
+RUN-J,Hardened D* + Medium Memory + Symbolic (Optimal),medium,d_star_hardened,on,46.777296777296776,38.18181818181818,19,25.333333333333336,54.71380471380471,1.0,raw_results/RUN_J_hardened_memory_symbolic.jsonl

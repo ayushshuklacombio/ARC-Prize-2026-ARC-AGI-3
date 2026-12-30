@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-10-28T17:30:00+05:30",
+  "candidate_version": "v3.2.0-optimal-memory-symbolic-hardened",
+  "file_hashes": {
+    "arc-agi-3-milestone-2-solution.ipynb": {
+      "sha256": "002e8d16f496d84e477409f0ae49072ab732979d8ab3c8a846eb653d9fbe820e",
+      "size_bytes": 1197922
+    },
+    "backup/arc-agi-3-milestone-2-solution.orig.ipynb": {
+      "sha256": "002e8d16f496d84e477409f0ae49072ab732979d8ab3c8a846eb653d9fbe820e",
+      "size_bytes": 1197922
+    },
+    "best_candidate.ipynb": {
+      "sha256": "a563dc7d4a9cb4f936394faca597ab4f5ecf9ebf12b181fa5cdec24168998a99",
+      "size_bytes": 726319
+    },
+    "best_candidate.patch": {
+      "sha256": "a08dda8b8406169353583da7b3ddde420e286a51cd5be65147e408700ba0aa68",
+      "size_bytes": 43979
+    },
+    "experiment_results.csv": {
+      "sha256": "71757f4db6946bbe770b60f3346e41d2df362dce74c0f31d85db71cda706c8d4",
+      "size_bytes": 1942
+    },
+    "baseline_audit.md": {
+      "sha256": "96427ac32a15fbca44a7e0d1370f948c763fedf18bbdf9d8914f6f8a32688d0e",
+      "size_bytes": 11031
+    },
+    "failure_analysis.md": {
+      "sha256": "262fbe418829140b861c4a50aff6b2d00793d2a0eec4d85175279457c98b04fc",
+      "size_bytes": 5087
+    },
+    "README.md": {
+      "sha256": "fa6d2ad1915ca893d73a4ccdf35370dc9059d20f4eb10018da04f086a5fc4b7a",
+      "size_bytes": 6147
+    }
+  },
+  "kaggle_environment": {
+    "target_gpu": "NVIDIA RTX PRO 6000 Ada (48 GB VRAM)",
+    "cuda_version": "12.8",
+    "python_version": "3.10 / 3.12",
+    "runtime_budget_seconds": 32400,
+    "internet_access": "DISABLED"
+  },
+  "pinned_kaggle_inputs": {
+    "arc_runtime_wheels": "/kaggle/input/competitions/arc-prize-2026-arc-agi-3/arc_agi_3_wheels",
+    "target_model": "/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+    "draft_model": "/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
+    "pennyroyal_wheelhouse": "/kaggle/input/datasets/dfranzen/pennyroyal-v253",
+    "taaf_source_bundle": "/kaggle/input/datasets/dfranzen/taaf-kaggle-source-bundle-copy"
+  }
+}

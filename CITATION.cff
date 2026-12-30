@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "ARC Prize 2026 — ARC-AGI-3: Hardened D* Priority Scheduler, System 2 Spatial Primitives, and Full Public/Private Leaderboard Audit"
+message: "If you use this codebase, experiment ledger, or analysis, please cite both this repository and the upstream ARC-AGI-3 / Milestone 2 components."
+type: software
+authors:
+  - family-names: Shukla
+    given-names: Ayush
+    email: ayushshuklaivyleague@gmail.com
+    orcid: "https://orcid.org/0009-0003-8207-4226"
+repository-code: "https://github.com/ayushshuklacombio/ARC-Prize-2026-ARC-AGI-3"
+url: "https://github.com/ayushshuklacombio/ARC-Prize-2026-ARC-AGI-3"
+license: MIT
+date-released: "2026-12-30"
+keywords:
+  - arc-prize-2026
+  - arc-agi-3
+  - autonomous-agents
+  - priority-scheduling
+  - pathfinding
+  - sglang
+  - speculative-decoding
+  - kaggle
+references:
+  - type: software
+    title: "ARC-AGI-3 Milestone 2 Solution & Pennyroyal SGLang Launcher"
+    authors:
+      - family-names: Franzen
+        given-names: Daniel
+    url: "https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution"
+    license: Apache-2.0
+  - type: software
+    title: "Duck Harness / ARC-AGI-3 Agent Framework"
+    authors:
+      - family-names: Cottaar
+        given-names: Jeroen
+    url: "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3"
+    license: MIT

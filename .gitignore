@@ -1,0 +1,29 @@
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite
+*.db
+.env
+kaggle.json
+
+# Binary outputs, archives, and submission parquets
+*.parquet
+*.zip
+*.pkl
+*.mp4
+*.safetensors
+
+# Kaggle run outputs & logs (large / generated)
+kaggle_output/
+
+# Downloaded third-party notebooks & local backups
+backup/
+dfranzen_latest/
+affectify_study/
+sovereign_agent_study/
+extracted_cells/
+
+# Local scratch & unrelated downloads
+scratch/
+Downloads/

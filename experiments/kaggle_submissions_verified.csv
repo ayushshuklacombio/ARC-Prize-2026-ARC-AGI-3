@@ -1,0 +1,6 @@
+ref,date_utc,description,status,public_score,private_score,notes
+57636672,2026-10-25 16:35:35,Notebook ARC-AGI-3 Candidate Solution | Version 3,ERROR,,,Kernel execution error before scoring
+57649043,2026-10-26 01:24:13,Baseline Submission,COMPLETE,22.72,29.29,Best Private LB (final rank #1813/4926; tied with 1 team at 29.29)
+57741287,2026-10-28 15:29:18,Notebook notebook8dd9bf9d0b | Version 1,ERROR,,,Kernel execution error before scoring
+57867516,2026-11-01 09:36:08,Notebook ARC-AGI-3 Candidate Solution | Version 8,ERROR,,,Kernel execution error before scoring
+57910675,2026-11-02 13:53:18,RUN-J Hardened D-Star Spatial v3.2.0,COMPLETE,23.25,24.57,Best Public LB (public rank #2145/4926); v9 with Python 3.12 pin + D* + System 2 primitives

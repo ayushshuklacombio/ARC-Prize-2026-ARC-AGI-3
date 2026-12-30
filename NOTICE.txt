@@ -1,0 +1,47 @@
+THIRD-PARTY NOTICES AND UPSTREAM ATTRIBUTION
+==============================================
+
+1. Original Contributions (MIT License)
+---------------------------------------
+Original scripts, patch tooling, D* hardened scheduler modifications,
+System 2 spatial primitives, Python 3.12 compatibility discovery, unit tests,
+controlled simulator ablations, leaderboard audit ledger, and documentation
+by Ayush Shukla are released under the MIT License (Copyright (c) 2026 Ayush
+Shukla). See LICENSE for full terms.
+
+
+2. Upstream Base Notebook & Inference Stack (NOT Re-licensed Under MIT)
+-----------------------------------------------------------------------
+This work builds on the following public open-source competition artifacts:
+
+- Daniel Franzen (`dfranzen`):
+  `arc-agi-3-milestone-2-solution.ipynb`, Pennyroyal SGLang wheelhouse
+  (`pennyroyal-v253`), and `taaf-kaggle-source-bundle-copy` harness patches
+  (Apache-2.0). `best_candidate.ipynb` modifies cells [0, 5, 13, 17, 21] of
+  that baseline; `best_candidate.patch` documents the exact cell-level diff.
+
+- Tufa Labs (Jeroen Cottaar):
+  Original Duck harness and autonomous agent framework (MIT).
+
+- Qwen Team (Alibaba):
+  `Qwen3.8-Flash-Next` base model weights (Apache-2.0, NOT redistributed here).
+
+- Intel AutoRound Team:
+  Quantized `intel-qwen3.8-flash-next-w4a16-autoround` checkpoint (Apache-2.0,
+  NOT redistributed here).
+
+- Albucino:
+  Speculative decoding MTP draft model `albucino-qwen3-8-flash-next-drafter`
+  (Apache-2.0, NOT redistributed here).
+
+- John Pezzulli / Mamy Ratsimbazafy / Gabriel Olympie:
+  SGLang SM120/SM89 turbo patches (Apache-2.0).
+
+
+3. Excluded Competition Data & Downloaded Artifacts
+---------------------------------------------------
+ARC Prize 2026 competition environment files, model weights, SGLang wheels,
+downloaded third-party study notebooks (`affectify_study/`,
+`sovereign_agent_study/`, `dfranzen_latest/`), raw Kaggle runtime logs and
+artifacts (`kaggle_output/`), and submission parquet files are NOT included
+in this repository.
