@@ -3,7 +3,7 @@
 **Author:** Senior Machine-Learning Research & Competition-Systems Engineer  
 **Date:** 2026-10-25  
 **Audit Target:** `arc-agi-3-milestone-2-solution.ipynb`, `best_candidate.ipynb`, `best_candidate.patch`, `experiment_results.csv`, `final_report.md`  
-**Working Directory:** `c:\Users\ayush\OneDrive\Desktop\ARC WINNER`  
+**Working Directory:** `.`  
 **Current Candidate Version:** `v3.0.0-verified-d-star-memory` (see `versions.json`)
 
 ---
@@ -88,7 +88,7 @@ This document establishes ground truth, corrects mathematical and architectural 
   5. Official Competition Score: $\frac{1}{|G|} \sum_{g \in G} S_g$ (Arithmetic Mean).
 - **Correction:**
   Prior reports displayed an unweighted median RHAE. Because incomplete games receive strict weighted ceilings (e.g., solving 3 of 6 levels caps the game score at 28.57%), uncompleted games drag down the aggregate mean score.
-  We implemented the exact official scoring script in [`arc_agi_scorer.py`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/arc_agi_scorer.py).
+  We implemented the exact official scoring script in [`arc_agi_scorer.py`](arc_agi_scorer.py).
 
 ### Finding 6: Clarification on Claimed "AST Sanitizer Experiment"
 - **Finding:**
@@ -102,7 +102,7 @@ This document establishes ground truth, corrects mathematical and architectural 
 
 ### Finding 8: Third-Party Licensing & Minor Consent Mandate
 - **Licensing:**
-  Created [`LICENSE`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/LICENSE) with the MIT License for author contributions, while explicitly preserving all third-party Apache-2.0 and MIT notices for Daniel Franzen, Tufa Labs, Intel, Alibaba Qwen, and SGLang contributors.
+  Created [`LICENSE`](LICENSE) with the MIT License for author contributions, while explicitly preserving all third-party Apache-2.0 and MIT notices for Daniel Franzen, Tufa Labs, Intel, Alibaba Qwen, and SGLang contributors.
 - **Minor Eligibility (Under 18):**
   Per official Kaggle and ARC Prize rules (`https://www.kaggle.com/consent-minors-process`), minor participants require verified parental/guardian consent submitted to the competition sponsor. Documented clearly in `README.md` and `audit_findings.md`.
 

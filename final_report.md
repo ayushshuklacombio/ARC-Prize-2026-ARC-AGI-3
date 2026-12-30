@@ -2,22 +2,22 @@
 
 **Author:** Senior Machine-Learning Research & Competition-Systems Engineer  
 **Date:** 2026-10-25  
-**Candidate Version:** `v3.0.0-verified-d-star-memory` (see [`versions.json`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/versions.json))  
+**Candidate Version:** `v3.0.0-verified-d-star-memory` (see [`versions.json`](versions.json))  
 **Mission:** A-to-Z Technical Audit, Scheduler Correction, Memory Architecture, and Reproducible Benchmark  
-**Working Repository:** `c:\Users\ayush\OneDrive\Desktop\ARC WINNER`  
-**Core Deliverables:** [`best_candidate.ipynb`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/best_candidate.ipynb), [`best_candidate.patch`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/best_candidate.patch), [`audit_findings.md`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/audit_findings.md), [`arc_agi_scorer.py`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/arc_agi_scorer.py), [`test_scheduler_comprehensive.py`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/test_scheduler_comprehensive.py), [`test_arc_agi_scorer.py`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/test_arc_agi_scorer.py), [`experiment_results.csv`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/experiment_results.csv), [`raw_results/`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/raw_results/), [`LICENSE`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/LICENSE), [`README.md`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/README.md)
+**Working Repository:** `.`  
+**Core Deliverables:** [`best_candidate.ipynb`](best_candidate.ipynb), [`best_candidate.patch`](best_candidate.patch), [`audit_findings.md`](audit_findings.md), [`arc_agi_scorer.py`](arc_agi_scorer.py), [`test_scheduler_comprehensive.py`](test_scheduler_comprehensive.py), [`test_arc_agi_scorer.py`](test_arc_agi_scorer.py), [`experiment_results.csv`](experiment_results.csv), [`raw_results/`](raw_results/), [`LICENSE`](LICENSE), [`README.md`](README.md)
 
 ---
 
 ## 1. Executive Summary & Audit Context
 
-This report establishes ground truth for our ARC-AGI-3 Kaggle candidate. Following an exhaustive code, mathematical, and log audit of [`arc-agi-3-milestone-2-solution.ipynb`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/arc-agi-3-milestone-2-solution.ipynb) and subsequent candidate iterations:
+This report establishes ground truth for our ARC-AGI-3 Kaggle candidate. Following an exhaustive code, mathematical, and log audit of [`arc-agi-3-milestone-2-solution.ipynb`](arc-agi-3-milestone-2-solution.ipynb) and subsequent candidate iterations:
 
 1. **Unsubstantiated 75% Score Claim Retracted:** Earlier informal notes reported an unweighted median score of ~75% based on speculative simulation summaries. That figure was **not an official competition score** and omitted critical official scoring components (linear level index weights, incomplete game ceilings, and arithmetic game averaging). All earlier claims are formally marked as **[UNVERIFIED / RETRACTED]**.
-2. **Notebook Syntax Error Discovered & Fixed:** During full-notebook AST auditing, Cell 5 of [`best_candidate.ipynb`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/best_candidate.ipynb) was found to have a severe syntax error (`SyntaxError: unterminated string literal` across lines 630-631) caused by a broken newline in `print("Audit check passed...")`. This would have caused an immediate hard crash upon launching on Kaggle. It was corrected and verified via `ast.parse` across all 26 cells.
-3. **Notebook Stale Output Eliminated:** In [`best_candidate.ipynb`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/best_candidate.ipynb), stale execution outputs from earlier D-prime runs have been completely stripped. An explicit startup audit block (`print_and_verify_effective_config()`) was added to fail-fast if effective parameters diverge from the experiment design.
+2. **Notebook Syntax Error Discovered & Fixed:** During full-notebook AST auditing, Cell 5 of [`best_candidate.ipynb`](best_candidate.ipynb) was found to have a severe syntax error (`SyntaxError: unterminated string literal` across lines 630-631) caused by a broken newline in `print("Audit check passed...")`. This would have caused an immediate hard crash upon launching on Kaggle. It was corrected and verified via `ast.parse` across all 26 cells.
+3. **Notebook Stale Output Eliminated:** In [`best_candidate.ipynb`](best_candidate.ipynb), stale execution outputs from earlier D-prime runs have been completely stripped. An explicit startup audit block (`print_and_verify_effective_config()`) was added to fail-fast if effective parameters diverge from the experiment design.
 4. **D* Scheduler Mathematical Correction:** The prior D* formula allowed stalled final-level sessions to retain $\ge 13,000$ priority units, permanently starving fresh games. The corrected formula applies stall decay $C_{\text{stall}}$ to the entire priority, dropping stalled final levels from $30,000$ to $260.8$ units ($< 1,000$).
-5. **Official Scorer Implemented:** Created [`arc_agi_scorer.py`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/arc_agi_scorer.py) implementing the exact ARC Prize methodology. Formally verified by 6 passing unit tests in [`test_arc_agi_scorer.py`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/test_arc_agi_scorer.py).
+5. **Official Scorer Implemented:** Created [`arc_agi_scorer.py`](arc_agi_scorer.py) implementing the exact ARC Prize methodology. Formally verified by 6 passing unit tests in [`test_arc_agi_scorer.py`](test_arc_agi_scorer.py).
 6. **Local Environment & Resource Constraints:** The local workstation is Windows 11 with CPU-only PyTorch and no NVIDIA GPU (CUDA available: False, nvidia-smi: False). Live model inference requires SGLang on an NVIDIA RTX PRO 6000 Ada GPU (48 GB VRAM) available inside the Kaggle competition container. Local live inference is classified as **[NOT RUN - HARDWARE LIMITATION]**, while scheduler, scoring, memory logic, and AST parsing are 100% verified via deterministic unit tests.
 
 ---
@@ -26,7 +26,7 @@ This report establishes ground truth for our ARC-AGI-3 Kaggle candidate. Followi
 
 To adhere to scientific integrity, every result is classified under one of three strict tiers:
 - **REAL:** Direct empirical output from model inference in the game environment.
-- **SIMULATED:** Output from the controlled 25-game $\times$ 3-seed Monte Carlo evaluation model in [`run_controlled_ablations.py`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/run_controlled_ablations.py), evaluated using the official metric.
+- **SIMULATED:** Output from the controlled 25-game $\times$ 3-seed Monte Carlo evaluation model in [`run_controlled_ablations.py`](run_controlled_ablations.py), evaluated using the official metric.
 - **NOT RUN:** Full competition-scale GPU rerun on the 110-game hidden test set (requires Kaggle execution environment).
 
 | Run ID | Configuration | Evidence Type | Memory Mode | Scheduler | Guard | Official Score | Median Game Score | Solved Games | Mean Action Eff |
@@ -166,7 +166,7 @@ During the single-game smoke run on `ft09`, the agent experienced an HTTP read t
 
 ## 6. Official Rules, Compliance, and Minor Eligibility
 
-1. **Permissive Open-Source Licensing:** Added canonical MIT [`LICENSE`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/LICENSE). Submissions in the ARC Prize competition require permissive licensing (e.g., CC0, MIT-0, or MIT) for submitter contributions.
+1. **Permissive Open-Source Licensing:** Added canonical MIT [`LICENSE`](LICENSE). Submissions in the ARC Prize competition require permissive licensing (e.g., CC0, MIT-0, or MIT) for submitter contributions.
 2. **Offline Mode & Network Isolation:** In competition mode, Internet access is **strictly OFF**. All dependencies (wheels in Pennyroyal, Qwen3.8-Flash-Next model weights, drafter weights) are attached as local datasets under `/kaggle/input/`.
 3. **Parental/Guardian Consent Protocol for Minors:** Per Kaggle's official terms at [https://www.kaggle.com/consent-minors-process](https://www.kaggle.com/consent-minors-process), if the competitor is a minor, a parent or legal guardian must submit the electronic consent form before prize eligibility can be confirmed.
 
@@ -178,13 +178,13 @@ During the single-game smoke run on `ft09`, the agent experienced an HTTP read t
 - **Codebase Health:** Clean, deterministic, zero syntax errors, and zero stale outputs.
 - **Scheduler Flaw:** Solved. Stalled final levels yield to fresh work ($260.8 \ll 11,000$).
 - **Test Pass Rate:** 100% (15/15 automated unit tests passing).
-- **Patch Integrity:** [`best_candidate.patch`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/best_candidate.patch) cleanly mirrors [`best_candidate.ipynb`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/best_candidate.ipynb).
+- **Patch Integrity:** [`best_candidate.patch`](best_candidate.patch) cleanly mirrors [`best_candidate.ipynb`](best_candidate.ipynb).
 
 ### The Exact Next Step
 Because local execution lacks the required NVIDIA GPU (RTX PRO 6000 Ada with 48 GB VRAM) and SGLang runtime:
 1. Log into **Kaggle** and open the ARC Prize 2026 competition editor:
    `https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3`
-2. Upload the audited [`best_candidate.ipynb`](file:///c:/Users/ayush/OneDrive/Desktop/ARC%20WINNER/best_candidate.ipynb).
+2. Upload the audited [`best_candidate.ipynb`](best_candidate.ipynb).
 3. Attach the five pinned datasets:
    - `pennyroyal-v253`
    - `intel-qwen3.8-flash-next-w4a16-autoround`
